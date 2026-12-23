@@ -1,0 +1,23 @@
+{
+    "name": "fb-marketplace-scraper",
+    "version": "1.0.0",
+    "description": "Apify Actor that scrapes public Facebook Marketplace listings (search results, categories and individual listings) with Crawlee and Apify SDK.",
+    "type": "module",
+    "main": "src/main.js",
+    "engines": {
+        "node": ">=22.15"
+    },
+    "scripts": {
+        "start": "node src/main.js",
+        "test": "node test/test-parser.js",
+        "check": "node --check src/main.js && node --check src/parser.js && node --check src/urls.js && node --check src/input.js && node --check src/facebook.js && node --check src/actions.js && node --check test/test-parser.js"
+    },
+    "dependencies": {
+        "@crawlee/impit-client": "^4.0.2",
+        "apify": "^4.0.0",
+        "cheerio": "^1.2.0",
+        "crawlee": "^4.0.2"
+    },
+    "author": "",
+    "license": "MIT"
+}

@@ -1,0 +1,16 @@
+# Various local artifacts and dependencies
+.npmrc
+node_modules
+package-lock.json
+data
+apify_storage
+crawlee_storage
+storage
+.ds_store
+.env
+.env.*
+*.log
+
+# The folder the actor is deployed from; never ship local test state or the zip archive
+test-node_modules
+*.zip

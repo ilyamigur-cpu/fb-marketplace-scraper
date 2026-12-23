@@ -1,0 +1,53 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "id": { "title": "Facebook listing ID", "type": "string" },
+            "title": { "title": "Title", "type": "string" },
+            "price": { "title": "Price (numeric)", "type": ["number", "null"] },
+            "priceText": { "title": "Price as displayed", "type": "string" },
+            "currency": { "title": "Currency symbol", "type": ["string", "null"] },
+            "location": { "title": "Location", "type": ["string", "null"] },
+            "distance": { "title": "Distance from search location", "type": ["string", "null"] },
+            "imageUrl": { "title": "Main image URL", "type": ["string", "null"] },
+            "listingUrl": { "title": "Listing URL", "type": "string" },
+            "condition": { "title": "Condition", "type": ["string", "null"] },
+            "sellerName": { "title": "Seller name", "type": ["string", "null"] },
+            "postedDate": { "title": "Posted date as displayed", "type": ["string", "null"] },
+            "isVehicle": { "title": "Is a vehicle listing", "type": "boolean" },
+            "make": { "title": "Vehicle make", "type": ["string", "null"] },
+            "model": { "title": "Vehicle model", "type": ["string", "null"] },
+            "mileage": { "title": "Vehicle mileage as displayed", "type": ["string", "null"] },
+            "mileageKm": { "title": "Vehicle mileage in km", "type": ["number", "null"] },
+            "vin": { "title": "VIN", "type": ["string", "null"] },
+            "description": { "title": "Listing description (detail pages / monitor mode)", "type": ["string", "null"] },
+            "scrapedAt": { "title": "Scrape timestamp (ISO 8601)", "type": "string" },
+            "sourceUrl": { "title": "Results page where the listing was found", "type": "string" },
+            "sourceQuery": { "title": "Search query or start URL label", "type": "string" }
+        },
+        "required": ["id", "title", "listingUrl"]
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["title", "price", "currency", "location", "condition", "sellerName", "postedDate", "listingUrl"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "title": { "label": "Title", "format": "text" },
+                    "price": { "label": "Price", "format": "number" },
+                    "currency": { "label": "Currency", "format": "text" },
+                    "location": { "label": "Location", "format": "text" },
+                    "condition": { "label": "Condition", "format": "text" },
+                    "sellerName": { "label": "Seller", "format": "text" },
+                    "postedDate": { "label": "Posted", "format": "text" },
+                    "listingUrl": { "label": "URL", "format": "link" }
+                }
+            }
+        }
+    }
+}

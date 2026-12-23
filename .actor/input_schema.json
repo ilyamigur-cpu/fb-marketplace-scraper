@@ -1,0 +1,152 @@
+{
+  "$schema": "https://apify.com/schemas/v1/input.ide.json",
+  "title": "Facebook Marketplace Scraper",
+  "description": "Scrape public Facebook Marketplace listings by search query, location or category URL. Supports monitor mode for tracking specific listings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Keywords to search on Facebook Marketplace, e.g. \"tomato seeds\" or \"iphone 15\". Each query is searched separately (optionally combined with Location and Radius).",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Full Facebook Marketplace search, category or listing URLs (e.g. https://www.facebook.com/marketplace/108824056496566/search/?query=bike or https://www.facebook.com/marketplace/category/.ELECTRONICS). Results pages are paginated automatically; category pages keep follow-up requests pointed at the category itself.",
+      "editor": "requestListSources",
+      "default": [],
+      "prefill": []
+    },
+    "location": {
+      "title": "Location (city)",
+      "type": "string",
+      "description": "City name added to every search query, e.g. \"New York\" or \"Остин\". Leave empty to let Facebook pick the location by IP.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "integer",
+      "description": "Only keep listings whose price is greater than or equal to this value. Listings without a price (e.g. \"Free\") are dropped when any price filter is set.",
+      "minimum": 0,
+      "default": 0,
+      "unit": "USD"
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "integer",
+      "description": "Only keep listings whose price is less than or equal to this value. 0 means no limit.",
+      "minimum": 0,
+      "default": 0,
+      "unit": "USD"
+    },
+    "radiusKm": {
+      "title": "Search radius (km)",
+      "type": "integer",
+      "description": "Radius around the chosen location for search-queries/start-url searches (0 = Facebook default).",
+      "minimum": 0,
+      "default": 0,
+      "unit": "KM"
+    },
+    "condition": {
+      "title": "Condition",
+      "type": "string",
+      "description": "Only keep listings in this condition. \"new\" matches \"New\", \"used\" matches \"Used\" and \"Used - Like new\", \"refurbished\" matches \"Refurbished\". \"any\" or empty disables the filter.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "new",
+        "used",
+        "refurbished"
+      ],
+      "enumTitles": [
+        "Any",
+        "New",
+        "Used",
+        "Refurbished"
+      ],
+      "default": "any"
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Order of search results.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "price_low_to_high",
+        "price_high_to_low"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Price: low to high",
+        "Price: high to low"
+      ],
+      "default": "relevance"
+    },
+    "maxItems": {
+      "title": "Maximum items",
+      "type": "integer",
+      "description": "Stop after this many unique listings have been saved to the dataset.",
+      "minimum": 1,
+      "default": 100,
+      "unit": "results"
+    },
+    "maxPagesPerUrl": {
+      "title": "Maximum pages per query",
+      "type": "integer",
+      "description": "How many result pages to load for each search query / start URL.",
+      "minimum": 1,
+      "default": 10
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Facebook heavily limits anonymous traffic. Use Apify Proxy (DATACENTER or RESIDENTIAL, with a session pool so each session keeps its own proxy IP). Leave disabled only for testing.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    },
+    "facebookCookies": {
+      "title": "Facebook cookies (secret)",
+      "type": "string",
+      "description": "Optional. Cookies of a logged-in Facebook account — Marketplace often shows a login wall to anonymous visitors. Paste the Cookie request header value of facebook.com (e.g. \"c_user=...; xs=...; datr=...; sb=...\") or a JSON array exported by a cookie editor extension. Stored as a secret; never hard-code credentials.",
+      "editor": "textfield",
+      "isSecret": true,
+      "nullable": true
+    },
+    "monitorMode": {
+      "title": "Monitor mode",
+      "type": "boolean",
+      "description": "Instead of searching, visit each listing ID in \"Tracked listing IDs\" one by one, re-scrape it and report whether the price or content changed compared to the previous run (state is kept in the \"monitor-state\" key-value record).",
+      "default": false
+    },
+    "trackedListingIds": {
+      "title": "Tracked listing IDs",
+      "type": "array",
+      "description": "Listing IDs (or full listing URLs) checked when Monitor mode is on.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "maxConcurrency": {
+      "title": "Max concurrency",
+      "type": "integer",
+      "description": "Maximum number of pages loaded in parallel. Keep it low to stay polite to Facebook.",
+      "minimum": 1,
+      "default": 1
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "name": "fb-marketplace-scraper",
+  "title": "Facebook Marketplace Scraper",
+  "description": "Scrapes public Facebook Marketplace listings by search query, location or category URL: title, price, location, image, condition, seller and vehicle details. Monitor mode tracks price changes.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-crawlee-cheerio",
+    "categories": [
+      "AGENTS",
+      "LEAD_GENERATION",
+      "MCP_SERVERS"
+    ]
+  },
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "pricing": {
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "item-scraped": {
+          "eventTitle": "Listing scraped",
+          "eventDescription": "Charged once per unique listing pushed to the dataset.",
+          "eventPriceUsd": 0.0015
+        },
+        "monitor-check": {
+          "eventTitle": "Listing monitor check",
+          "eventDescription": "Charged once per tracked listing checked in monitor mode.",
+          "eventPriceUsd": 0.001
+        }
+      }
+    }
+  },
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "..",
+  "webServerMcpPath": "/mcp"
+}

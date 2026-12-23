@@ -1,0 +1,28 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Output",
+  "description": "Actor output records",
+  "collections": {
+    "default": {
+      "title": "Default",
+      "description": "Run output: input copy, run summary and monitor-mode snapshot",
+      "properties": {
+        "INPUT": {
+          "title": "Input",
+          "type": "object",
+          "description": "Input of the Actor run"
+        },
+        "SUMMARY": {
+          "title": "Run summary",
+          "type": "object",
+          "description": "Counters of the last run: pages fetched, items saved, login walls, blocks, failures"
+        },
+        "monitor-state": {
+          "title": "Monitor state",
+          "type": "object",
+          "description": "Snapshot of tracked listings (title, price, status) from the last monitor-mode check"
+        }
+      }
+    }
+  }
+}
