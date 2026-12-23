@@ -61,7 +61,8 @@ export async function createProxyConfiguration(rawConfig) {
     if (!rawConfig || typeof rawConfig !== 'object') return undefined;
     const enabled = rawConfig.useApifyProxy === true || (Array.isArray(rawConfig.proxyUrls) && rawConfig.proxyUrls.length > 0);
     if (!enabled) return undefined;
-    const proxyConfiguration = new ProxyConfiguration(rawConfig);
+    const { useApifyProxy: _u, ...proxyOptions } = rawConfig;
+    const proxyConfiguration = new ProxyConfiguration(proxyOptions);
     await proxyConfiguration.initialize();
     return proxyConfiguration;
 }
